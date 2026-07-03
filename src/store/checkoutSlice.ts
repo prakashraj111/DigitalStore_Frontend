@@ -28,6 +28,14 @@ const orderSlice = createSlice({
         setOrderDetails(state:IOrder, action:PayloadAction<IOrderDetail[]>){
             state.orderDetails = action.payload
         },
+        updateOrderStatusinSlice(state:IOrder,action:PayloadAction<{status:OrderStatus,userId:string,orderId:string}>){
+            const {status,orderId} = action.payload 
+            const updateOrder = state.items.map((order)=>order.id == orderId  ? {...order,orderStatus : status} : order)
+            console.log(updateOrder,"UO")
+            state.items = updateOrder
+            
+        },
+     
         updateOrderStatusToCancel(state:IOrder, action: PayloadAction<{orderId:string}>){
             const orderId = action.payload.orderId
             // state.items.map((item)=>item.)
@@ -42,7 +50,7 @@ const orderSlice = createSlice({
 })
 
 export default orderSlice.reducer
-const {setItems,setStatus,setKhaltiUrl, setOrderDetails, updateOrderStatusToCancel} = orderSlice.actions
+export const {setItems,setStatus,setKhaltiUrl, setOrderDetails,updateOrderStatusinSlice, updateOrderStatusToCancel} = orderSlice.actions
 
 export function orderItem(data:IData){
     return async function orderItemThunk(dispatch:AppDispatch){
@@ -102,6 +110,8 @@ export function fetchMyOrderDetails(id:string){
         }
     }
 }
+
+
 
 export function cancelOrderAPI(id:string){
     return async function cancelOrderAPIThunk(dispatch:AppDispatch){
